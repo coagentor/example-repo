@@ -1,0 +1,63 @@
+{
+  "name": "hashcheck",
+  "version": "0.4.2",
+  "description": "Tiny, zero-dependency webhook signature verification for Node.js.",
+  "keywords": [
+    "webhook",
+    "hmac",
+    "signature",
+    "stripe",
+    "github",
+    "slack",
+    "verify"
+  ],
+  "license": "MIT",
+  "author": "Harbor Labs",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/harbor-labs/hashcheck.git"
+  },
+  "bugs": {
+    "url": "https://github.com/harbor-labs/hashcheck/issues"
+  },
+  "homepage": "https://github.com/harbor-labs/hashcheck#readme",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    },
+    "./providers": {
+      "types": "./dist/providers.d.ts",
+      "import": "./dist/providers.mjs",
+      "require": "./dist/providers.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsup src/index.ts src/providers.ts --format cjs,esm --dts --clean",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint src --ext .ts",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run lint && npm run typecheck && npm run test && npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser": "^7.0.0",
+    "eslint": "^8.57.0",
+    "tsup": "^8.0.2",
+    "typescript": "^5.4.0",
+    "vitest": "^1.4.0"
+  }
+}
